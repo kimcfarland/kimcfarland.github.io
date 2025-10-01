@@ -1,0 +1,372 @@
+<!--
+index.html — One-page personal site for an ISU student.
+Rules satisfied:
+- Single self-contained HTML5 file
+- Bootstrap 5 + Bootstrap Icons via jsDelivr
+- Vanilla JS only (no jQuery/React). One <script> at end.
+- All CSS in one <style> block
+- Semantic HTML with required sections/IDs
+- Optional assets handled: avatar.jpg and cv.pdf show notes if missing
+- Theme toggle button with id="themeToggle" (switches light/dark)
+- Sticky navbar, skip link, accessible labels
+Edit notes:
+- To show your photo, add a file named avatar.jpg to the repo root.
+- To enable the CV button, add cv.pdf to the repo root.
+-->
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kenneth McFarland — ISU Student</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{
+      --accent: var(--bs-primary);
+    }
+    html { scroll-behavior: smooth; }
+    .skip-link {
+      position: absolute; left: -999px; top: 0; background: #000; color:#fff; padding:.5rem 1rem; z-index: 1051;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; border-radius:.5rem; }
+    header.hero {
+      padding-top: 6rem; padding-bottom: 3rem;
+      background: radial-gradient(60rem 30rem at 10% -10%, rgba(123,104,238,.12), transparent 60%);
+    }
+    .hero .avatar {
+      width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.2);
+      background: rgba(0,0,0,.15);
+    }
+    .badge-pill { border-radius: 50rem; }
+    .card h3 { font-size: 1.15rem; }
+    .timeline {
+      position: relative; padding-left: 1.5rem; border-left: 3px solid var(--bs-border-color);
+    }
+    .timeline .item { position: relative; margin-bottom: 1.25rem; }
+    .timeline .item::before {
+      content: ""; position: absolute; left: -0.6rem; top: .25rem;
+      width: .75rem; height: .75rem; border-radius: 50%;
+      background: var(--bs-primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bs-primary) 25%, transparent);
+    }
+    .note {
+      background: color-mix(in oklab, var(--bs-warning) 18%, transparent);
+      border: 1px dashed var(--bs-warning);
+      border-radius: .5rem; padding: .75rem;
+    }
+    .icon-link { text-decoration: none; }
+    .icon-link:hover { text-decoration: underline; }
+    .navbar-blur {
+      backdrop-filter: blur(6px);
+      background-color: color-mix(in oklab, var(--bs-body-bg) 70%, transparent);
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+    .btn-outline-accent { border-color: var(--bs-primary); color: var(--bs-primary); }
+    .btn-outline-accent:hover { background: var(--bs-primary); color: var(--bs-light); }
+    footer { border-top: 1px solid var(--bs-border-color); }
+    /* Section spacing */
+    section { scroll-margin-top: 5rem; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-blur">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">KM</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cv">CV</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <button id="themeToggle" class="btn btn-sm btn-outline-accent" type="button" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container text-center">
+      <img id="avatar" src="avatar.jpg" alt="Portrait of Kenneth McFarland" class="avatar mb-3" />
+      <h1 class="h2 fw-bold mb-1">Kenneth McFarland</h1>
+      <p class="mb-2">ISU — MSS, Class of 2026</p>
+      <p class="lead mb-3">I am interested in the intersection of Finance, Risk management, and Space.</p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="#projects" class="btn btn-primary"><i class="bi bi-rocket-takeoff me-1"></i>Projects</a>
+        <a href="#cv" class="btn btn-outline-accent"><i class="bi bi-file-earmark-text me-1"></i>CV</a>
+        <a href="#contact" class="btn btn-outline-secondary"><i class="bi bi-envelope me-1"></i>Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- About -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <h2 class="h3 mb-3">About</h2>
+            <p>ISU student focused on space policy, entrepreneurship, and finance. I analyze investment risk for space ventures and new technologies. I enjoy turning data into simple insights and clear decisions.</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <h3 class="h5">Focus</h3>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle me-2"></i>Space Policy</li>
+                  <li><i class="bi bi-check-circle me-2"></i>Space Entrepreneurship</li>
+                  <li><i class="bi bi-check-circle me-2"></i>Finance &amp; Risk</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="h5">Tools</h3>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-wrench-adjustable-circle me-2"></i>R</li>
+                  <li><i class="bi bi-wrench-adjustable-circle me-2"></i>Python</li>
+                  <li><i class="bi bi-wrench-adjustable-circle me-2"></i>Excel</li>
+                  <li><i class="bi bi-wrench-adjustable-circle me-2"></i>SQL</li>
+                  <li><i class="bi bi-wrench-adjustable-circle me-2"></i>Git</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div id="avatarNote" class="note small d-none">
+              <i class="bi bi-image me-1"></i> No avatar found. Add <code>avatar.jpg</code> to the repo root to show your photo.
+            </div>
+            <div class="mt-2">
+              <a class="icon-link" href="https://www.linkedin.com/in/kenneth-mcfarland-7939bb207" target="_blank" rel="noopener">
+                <i class="bi bi-linkedin me-1" aria-hidden="true"></i>LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="h3 mb-4">Projects</h2>
+
+        <div class="row g-4">
+          <!-- Project 1 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">Satellite Market Risk Dashboard</h3>
+                <p class="card-text">Interactive tool that scores market and financing risk.</p>
+                <ul class="mb-3">
+                  <li>Built risk model in Python/R</li>
+                  <li>Scenario tests for LEO/MEO constellations</li>
+                  <li>Explains drivers with charts</li>
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                  <a class="btn btn-sm btn-primary btn-demo" data-url="">Demo</a>
+                  <a class="btn btn-sm btn-outline-secondary btn-code" data-url="">Code</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">Policy Brief — Spectrum &amp; Financing</h3>
+                <p class="card-text">2-page brief on spectrum policy and capital costs.</p>
+                <ul class="mb-3">
+                  <li>Summarized impacts</li>
+                  <li>Compared regions</li>
+                  <li>Proposed actions</li>
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                  <a class="btn btn-sm btn-primary btn-demo" data-url="">Demo</a>
+                  <a class="btn btn-sm btn-outline-secondary btn-code" data-url="">Code</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">Launch Economics Case Study</h3>
+                <p class="card-text">Model of launch pricing and risk.</p>
+                <ul class="mb-3">
+                  <li>Sensitivity analysis</li>
+                  <li>Monte Carlo model</li>
+                  <li>Clear visuals</li>
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                  <a class="btn btn-sm btn-primary btn-demo" data-url="">Demo</a>
+                  <a class="btn btn-sm btn-outline-secondary btn-code" data-url="">Code</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="small text-body-secondary mt-3">Add links to show Demo/Code buttons. They hide when empty.</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-5">
+      <div class="container">
+        <h2 class="h3 mb-4">Experience</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3 class="h6 mb-1">2024–2026 — Master’s Student — International Space University</h3>
+            <p class="mb-0">Focus on policy, entrepreneurship, and finance.</p>
+          </div>
+          <div class="item">
+            <h3 class="h6 mb-1">2025 — Analyst — Mangata Networks / Portland Advisors</h3>
+            <p class="mb-0">Supported financing materials and investor analysis.</p>
+          </div>
+          <div class="item">
+            <h3 class="h6 mb-1">2023–2024 — Director of Finance — Miles (student org)</h3>
+            <p class="mb-0">Managed budgets and reporting.</p>
+          </div>
+          <div class="item">
+            <h3 class="h6 mb-1">2020–2024 — B.S. Business (Finance) — George Mason University</h3>
+            <p class="mb-0">Graduated with finance focus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="h3 mb-3">CV</h2>
+        <div id="cvArea">
+          <p class="note small mb-0"><i class="bi bi-file-earmark-excel me-1"></i> Looking for <code>cv.pdf</code> at the repo root…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-5">
+      <div class="container">
+        <h2 class="h3 mb-3">Contact</h2>
+        <p class="mb-2">Email: <span id="emailText">kennethmcfar@gmail.com</span></p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary" href="mailto:kennethmcfar@gmail.com"><i class="bi bi-envelope me-1"></i>Email</a>
+          <button class="btn btn-outline-secondary" id="copyEmail" type="button"><i class="bi bi-clipboard me-1"></i>Copy email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edit Checklist -->
+    <section id="edit-checklist" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="h4 mb-3">Edit Checklist</h2>
+        <ul class="mb-0">
+          <li>Add <code>avatar.jpg</code> to the repo (or edit the image URL).</li>
+          <li>Add <code>cv.pdf</code> to the repo root to enable the CV button.</li>
+          <li>Replace project text and add real Demo/Code links.</li>
+          <li>Update experience with exact roles and dates.</li>
+          <li>Check email and social links.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+      <span class="text-body-secondary">© <span id="year"></span> Kenneth McFarland</span>
+      <span class="text-body-secondary">Unofficial student page</span>
+    </div>
+  </footer>
+
+  <script>
+    // Accent color choice (Bootstrap 'primary' already used)
+    // Theme toggle: switch html[data-bs-theme]
+    (function() {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const setIcon = () => {
+        const isDark = root.getAttribute('data-bs-theme') === 'dark';
+        btn.innerHTML = (isDark
+          ? '<i class="bi bi-sun me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Theme</span>'
+          : '<i class="bi bi-moon-stars me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Theme</span>');
+      };
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-bs-theme', next);
+        localStorage.setItem('theme', next);
+        setIcon();
+      });
+      const saved = localStorage.getItem('theme');
+      if (saved) root.setAttribute('data-bs-theme', saved);
+      setIcon();
+    })();
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Handle avatar existence (show note if missing)
+    (function() {
+      const img = document.getElementById('avatar');
+      const note = document.getElementById('avatarNote');
+      img.addEventListener('error', () => {
+        img.classList.add('d-none');
+        note.classList.remove('d-none');
+      }, { once: true });
+    })();
+
+    // Projects: hide Demo/Code buttons if data-url is empty
+    document.querySelectorAll('.btn-demo, .btn-code').forEach(btn => {
+      const url = btn.getAttribute('data-url');
+      if (!url) {
+        btn.remove();
+      } else {
+        btn.setAttribute('href', url);
+        btn.setAttribute('target', '_blank');
+        btn.setAttribute('rel', 'noopener');
+      }
+    });
+
+    // CV: show "Open CV" button only if /cv.pdf exists
+    (async function() {
+      const area = document.getElementById('cvArea');
+      try {
+        const res = await fetch('cv.pdf', { method: 'HEAD', cache: 'no-store' });
+        if (res.ok) {
+          area.innerHTML = '<a class="btn btn-primary" href="cv.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-text me-1"></i>Open CV</a>';
+        } else {
+          area.innerHTML = '<p class="note small mb-0"><i class="bi bi-file-earmark-x me-1"></i>No <code>cv.pdf</code> found at the repo root.</p>';
+        }
+      } catch {
+        area.innerHTML = '<p class="note small mb-0"><i class="bi bi-file-earmark-x me-1"></i>No <code>cv.pdf</code> found at the repo root.</p>';
+      }
+    })();
+
+    // Copy email
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      const email = document.getElementById('emailText').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        const btn = document.getElementById('copyEmail');
+        const old = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Copied!';
+        setTimeout(() => btn.innerHTML = old, 1200);
+      } catch (e) {
+        alert('Copy failed. Please copy it manually: ' + email);
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
